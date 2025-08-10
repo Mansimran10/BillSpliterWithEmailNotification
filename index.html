@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tip Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+</head>
+<body>
+    <header>
+        <h1>Interactive Tip Calculator</h1>
+    </header>
+    <!-- Main container for the entire calculator -->
+    <div class="calculator-container">
+
+        <!-- Section for all user inputs -->
+        <section class="input-section">
+            <!-- Bill Amount Input Group -->
+            <div class="form-control">
+                <label for="bill">Bill</label>
+                <input type="number" id="bill-input" class="input-field" placeholder="0" min="0">
+            </div>
+            <!-- End of Bill Amount Input Group -->
+
+            <!-- Tip Percentage Selection Group -->
+            <div class="form-control">
+                <p id="select">Select Tip %</p>
+                <div class="tip-buttons-container">
+                    <button type="button" class="tip-percent-btn" value="5">5%</button>
+                    <button type="button" class="tip-percent-btn" value="10">10%</button>
+                    <button type="button" class="tip-percent-btn" value="15">15%</button>
+                    <button type="button" class="tip-percent-btn" value="25">25%</button>
+                    <button type="button" class="tip-percent-btn" value="50">50%</button>
+                    <input type="number" id="custom-tip-input" class="input-field tip-custom-input" placeholder="Custom" min="0">
+                </div>
+            </div>
+            <!-- End of Tip Percentage Selection Group -->
+
+            <!-- Number of People Input Group -->
+            <div class="form-control">
+                <label for="num-people">Number of People</label>
+                <input type="number" id="people-input" class="input-field" placeholder="1" min="1">
+            </div>
+
+            <!--Email-->
+            <div>
+                <label for="email"> Add Email</label>
+                <input type="email" id="email" placeholder="Add Email And Enter">
+            </div>
+
+            <!-- End of Number of People Input Group -->
+        </section> <!-- End of input-section -->
+
+        <!-- Section for displaying results -->
+        <section class="output-section">
+
+            <!-- Display area for Tip Amount per person -->
+            <div class="result-line">
+                <!-- Left side: Labels -->
+                <div class="result-label">
+                    <p>Tip Amount</p>
+                    <span>/ person</span>
+                </div>
+                <!-- Right side: Calculated Value -->
+                <div class="result-value">
+                    <span id="tip-amount-display" aria-live="polite">$0.00</span>
+                </div>
+            </div>
+            <!-- End of Tip Amount display area -->
+
+            <!-- Display area for Total Amount per person -->
+            <div class="result-line">
+                 <!-- Left side: Labels -->
+                 <div class="result-label">
+                    <p>Total</p>
+                    <span>/ person</span>
+                </div>
+                <!-- Right side: Calculated Value -->
+                <!-- The 'id' is crucial for JavaScript to update this value -->
+                <div class="result-value">
+                    <span id="total-amount-display" aria-live="polite">$0.00</span>
+                </div>
+            </div>
+            <!-- End of Total Amount display area -->
+
+            <!--Email sending button-->
+            <button type="button" id="send-emails-button">Send Email</button>
+            <button type="button" class="reset-btn" id="reset-button">RESET</button>
+
+        </section> <!-- End of output-section -->
+
+    </div> <!-- End of calculator-container -->
+    <footer> 
+        <p>&copy; 2025 Mansimran</p>
+      </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+
+</html>
